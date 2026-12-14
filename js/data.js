@@ -63,7 +63,12 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
-}
+  const nomFR= names.find((n) => n.language ==='fr');
+  if (nomFR)
+    return nomFR.name;
+  else 
+    return " ";
+  }
 
 /**
  * ★ getImage : l'adresse de la grande illustration officielle.
