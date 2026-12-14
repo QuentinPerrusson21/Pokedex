@@ -113,6 +113,9 @@ function getImage(sprites) {
  * @returns {string}
  */
 function formatHeight(decimeters) {
+  const metre = decimeters /10;
+  const texte = (metre).toFixed(1).replace(".","," ) ;
+  return `${texte} m`
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
 }
 
