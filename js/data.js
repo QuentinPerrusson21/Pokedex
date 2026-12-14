@@ -200,9 +200,7 @@ function getDescription(descriptions) {
 function getTypes(rawTypes, typesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
   return rawTypes.map((t) => {
-    // t = { slot: 1, type: "water" }
     const type = typesList.find((item) => item.name === t.type);
-    // type = { name: "water", names: { fr: "Eau", en: "Water" } }
     return { key: t.type, label: type ? type.names.fr : t.type };
   });
 }
@@ -346,6 +344,11 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
  * @returns {Promise<any>}
  */
 async function fetchJson(fileName) {
+  const response = await fetch(DATA_URL + fileName);
+  if(!response.ok){
+    throw new Error(``)
+  }
+    return await response.json();
   // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « fetchJson ».
 }
 
@@ -369,7 +372,13 @@ async function fetchJson(fileName) {
  */
 async function loadPokedex() {
   // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « loadPokedex ».
-  return [];
+  // Promise.all lance les 3 téléchargements en même temps et attend qu'ils soient tous finis
+  const [rawPokemons, typesList, abilitiesList] = await Promise.all([
+    fetchJson('pokemons.json'),
+    fetchJson('types.json'),
+    fetchJson('abilities.json'),
+  ]);
+  return rawPokemons.map((raw) => toPokemon(raw, typesList, abilitiesList));
 }
 
 /**
