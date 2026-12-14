@@ -166,6 +166,12 @@ function formatWeight(hectograms) {
  */
 function getDescription(descriptions) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+  const descriptionFr = descriptions.filter((d) => d.language==="fr");
+  const derniere = descriptionFr.at(-1);
+  if (derniere)
+    return derniere.flavor_text.replace(/\s+/g, ' ').trim();
+  else 
+    return "";
 }
 
 /**
