@@ -134,6 +134,9 @@ function formatHeight(decimeters) {
  * @returns {string}
  */
 function formatWeight(hectograms) {
+  const kilo = hectograms / 10;
+  const texte = (kilo).toFixed(1).replace(".",",")
+  return `${texte} kg`
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
 }
 
