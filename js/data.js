@@ -92,6 +92,7 @@ function getFrenchName(names) {
  * @returns {string}
  */
 function getImage(sprites) {
+  return sprites.other["official-artwork"].front_default;
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
 }
 
