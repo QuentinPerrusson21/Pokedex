@@ -199,6 +199,12 @@ function getDescription(descriptions) {
  */
 function getTypes(rawTypes, typesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  return rawTypes.map((t) => {
+    // t = { slot: 1, type: "water" }
+    const type = typesList.find((item) => item.name === t.type);
+    // type = { name: "water", names: { fr: "Eau", en: "Water" } }
+    return { key: t.type, label: type ? type.names.fr : t.type };
+  });
 }
 
 /**
@@ -227,6 +233,11 @@ function getTypes(rawTypes, typesList) {
  */
 function getAbilities(rawAbilities, abilitiesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  return rawAbilities.map((a) => {
+    // a = { ability: "torrent", is_hidden: false }
+    const ability = abilitiesList.find((item) => item.name === a.ability);
+    return ability ? ability.names.fr : a.ability;
+  });
 }
 
 /**
@@ -256,6 +267,11 @@ function getAbilities(rawAbilities, abilitiesList) {
  * @returns {{key: string, label: string, value: number}[]}
  */
 function getStats(rawStats) {
+  return rawStats.map((s) => ({
+    key: s.stat,               // "hp"
+    label: STAT_LABELS[s.stat], // "PV" (crochets : la clé est dans une variable)
+    value: s.base_stat,        // 44
+  }));
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getStats ».
 }
 
@@ -295,15 +311,15 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
   // Pourquoi et indices : page de l'étape 1, section « toPokemon ».
   return {
     id: rawPokemon.id,
-    number: '', // TODO formatNumber
-    name: '', // TODO getFrenchName
-    types: [], // TODO getTypes
-    height: '', // TODO formatHeight
-    weight: '', // TODO formatWeight
-    abilities: [], // TODO getAbilities
-    description: '', // TODO getDescription
-    image: '', // TODO getImage
-    stats: [], // TODO getStats
+    number: formatNumber(rawPokemon.id),
+    name: getFrenchName(rawPokemon.names),
+    types: getTypes(rawPokemon.types, typesList),
+    height: formatHeight(rawPokemon.height),
+    weight: formatWeight(rawPokemon.weight),
+    abilities: getAbilities(rawPokemon.abilities, abilitiesList),
+    description: getDescription(rawPokemon.flavor_text_entries),
+    image: getImage(rawPokemon.sprites),
+    stats: getStats(rawPokemon.stats),
   };
 }
 
