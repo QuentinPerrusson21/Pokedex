@@ -136,8 +136,17 @@ function normalize(text) {
  * @returns {Pokemon[]}
  */
 function getVisiblePokemons() {
-  const query = normalize(criteria.query);
-  const found = allPokemons.filter((p) => normalize(p.name).includes(query));
+    const query = normalize(criteria.query.trim());
+
+  const digits = query.replace(/^#/, '');
+
+  const isNumber = /^\d+$/.test(digits);
+
+  const found = allPokemons.filter((p) =>
+    isNumber
+      ? p.id === Number(digits)            
+      : normalize(p.name).includes(query)  
+  );
   if (criteria.sort === 'number') {
     found.sort((a, b) => a.id - b.id);
   } else {
