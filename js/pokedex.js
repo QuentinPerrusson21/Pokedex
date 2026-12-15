@@ -179,10 +179,41 @@ function refreshList() {
  *     quel que soit le tri ou la recherche ;
  *   - elles ont besoin de showDetail et de currentPokemon.
  */
-function setupList() {
+  function setupList() {
+  searchInput.addEventListener('input', () => {
+    criteria.query = searchInput.value; 
+    refreshList();                     
+  });
+
+  sortButton.addEventListener('click', () => {
+    if (criteria.sort === 'number') {
+      criteria.sort = 'name';
+      sortButton.textContent = 'A';
+      sortButton.setAttribute('aria-label', 'Trier par numéro'); 
+    } else {
+      criteria.sort = 'number';
+      sortButton.textContent = '#';
+      sortButton.setAttribute('aria-label', 'Trier par nom');
+    }
+    refreshList();
+  });
+
+  listElement.addEventListener('click', (event) => {
+    const card = event.target.closest('.card');
+    if (!card) return; 
+
+    showDetail(Number(card.dataset.id));
+  });
+
+  document.querySelector('#detail-prev').addEventListener('click', () => {
+    if (currentPokemon) showDetail(currentPokemon.id - 1);
+  });
+  document.querySelector('#detail-next').addEventListener('click', () => {
+    if (currentPokemon) showDetail(currentPokemon.id + 1);
+  });
+}
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « setupList ».
   // TODO ★★★ Les flèches de la fiche : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 2, section « Les flèches ».
-}
 
 /**
  * Fourni : la pastille d'un type, pour la fiche.
@@ -254,7 +285,7 @@ function createStatRow(stat) {
  *
  * @param {number} id
  */
-function showDetail(id) {
+  function showDetail(id) {
   // Fourni : retrouver le Pokémon cliqué, et le garder pour les flèches.
   const pokemon = allPokemons.find((item) => item.id === id);
   if (!pokemon) {
@@ -262,8 +293,31 @@ function showDetail(id) {
   }
   currentPokemon = pokemon;
 
-  // TODO ★★★ À toi de jouer : remplis la fiche avec ce Pokémon (spécification ci-dessus).
-  // Pourquoi, découpage et indices : page de l'étape 2, section « showDetail ».
+  // Les textes simples
+  document.querySelector('#detail-name').textContent = pokemon.name;
+  document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
+  document.querySelector('#detail-weight').textContent = pokemon.weight;
+  document.querySelector('#detail-height').textContent = pokemon.height;
+  document.querySelector('#detail-description').textContent = pokemon.description;
+
+  // Les capacités, une par ligne
+  document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n');
+
+  // L'image, avec le nom en alt
+  const image = document.querySelector('#detail-image');
+  image.src = pokemon.image;
+  image.alt = pokemon.name;
+
+  // La couleur de la fiche : le type principal
+  document.querySelector('#view-detail').dataset.type = pokemon.types[0].key;
+
+  // Les pastilles de types et les statistiques : vider, puis remplir
+  document.querySelector('#detail-types').replaceChildren(...pokemon.types.map(createTypePill));
+  document.querySelector('#detail-stats').replaceChildren(...pokemon.stats.map(createStatRow));
+
+  // Les flèches : grisées au premier et au dernier Pokémon
+  document.querySelector('#detail-prev').disabled = pokemon.id === 1;
+  document.querySelector('#detail-next').disabled = pokemon.id === allPokemons.length;
 
   // Fourni : le bouton de l'équipe (étape 3), puis l'affichage de la fiche.
   updateTeamButton(pokemon);
