@@ -11,6 +11,10 @@ services:
     volumes:
       - db-data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 20
 
   phpmyadmin:
     image: phpmyadmin:5
@@ -23,11 +27,16 @@ services:
   #   on the port 8080, with the settings of the database (DB_HOST, DB_PASSWORD).
   app:
     build: .
+    image: quentinperrusson21/pokedex:1.0
+
     ports:
       - "8080:80"
     environment:
       DB_HOST: db
       DB_PASSWORD: pokedex
-      
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db-data:
