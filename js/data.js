@@ -62,13 +62,9 @@ function formatNumber(id) {
  * @returns {string}
  */
 function getFrenchName(names) {
-  // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
-  const nomFR= names.find((n) => n.language ==='fr');
-  if (nomFR)
-    return nomFR.name;
-  else 
-    return " ";
-  }
+  const nomFR = names.find((n) => n.language === 'fr');
+  return nomFR ? nomFR.name : '';
+}
 
 /**
  * ★ getImage : l'adresse de la grande illustration officielle.
@@ -346,7 +342,7 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
 async function fetchJson(fileName) {
   const response = await fetch(DATA_URL + fileName);
   if(!response.ok){
-    throw new Error(``)
+    throw new Error(`Impossible de charger ${fileName} (${response.status})`);
   }
     return await response.json();
   // TODO ★★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « fetchJson ».
